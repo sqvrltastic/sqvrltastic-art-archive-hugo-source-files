@@ -6,7 +6,7 @@ categories: ["Warhammer"]
 preview: "assets/images/art/preview/warhammer-chaos-slander.avif"
 compressed: "assets/images/art/compressed/warhammer-chaos-slander.avif"
 full: "assets/images/art/full/warhammer-chaos-slander.jpg"
-length: ""
+length: "48837"
 ---
 
 I concede that drawing this took me wayyy too long for something that was intended to be a meme shitpost 🥀
