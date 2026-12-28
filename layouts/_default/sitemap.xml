@@ -2,9 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
 xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {{- range where .Site.Pages "Type" "not in" (slice "categories" "log") -}}
+  {{- if not (and (eq .Section "microblog") (eq .Kind "page")) -}}
 <url>
 <loc>{{ .Permalink }}</loc>
 <lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>
 </url>
+  {{- end -}}
 {{- end -}}
 </urlset>

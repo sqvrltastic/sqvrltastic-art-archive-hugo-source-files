@@ -752,14 +752,14 @@ article {
   > time {
     justify-self: end;
   }
-  > a:has(> .preview) {
-    grid-column: span 2 / span 2;
-    max-inline-size: 10em;
+  > a:has(> img) {
+    border: var(--thin-border);
   }
   > a,
-  > .description {
+  > p,
+  > ul,
+  ol {
     grid-column: span 2 / span 2;
-    max-inline-size: fit-content;
   }
 }
 
@@ -943,10 +943,16 @@ details[open] > summary:focus-visible {
 
 #guestbook {
   inline-size: 100%;
-  block-size: 31.5em;
+  block-size: 33em;
   mix-blend-mode: darken;
   border: none;
   transition: opacity;
+}
+
+.pagination {
+  padding: 0;
+  display: flex;
+  flex-direction: row;
 }
 
 ul:has(> .list-page-item) {
@@ -961,6 +967,16 @@ ul:has(> .list-page-item) {
   > time {
     inline-size: 6.6em;
     flex-shrink: 0;
+  }
+}
+
+.microblog-entry {
+  > h2 {
+    font-size: 1em;
+    margin: 0;
+  }
+  > div {
+    grid-column: span 2 / span 2;
   }
 }
 

@@ -1,0 +1,57 @@
+{{ define "main" }}
+<p>
+    <i>
+        The microblog exists because I wanted a place to microdose random internet strangers with my ideology, without
+        having to put in the effort into writing a full-blown essay fit for the <a href="/writing/">/writing/</a>
+        section. Never had a Twitter btw.
+    </i>
+</p>
+<p>
+    The Microblog's RSS feed is available <a href="./rss.xml" target="_blank" rel="noopener noreferrer">here</a>. It's
+    separate from the main RSS feed.
+</p>
+
+<!-- Sort oldest to newest so the first post gets #1 -->
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $paginator := .Paginate $posts 15 }}
+{{ $total := len $posts }}
+
+<ul class="pagination">
+    {{ range $paginator.Pagers }}
+    {{ if eq .PageNumber $paginator.PageNumber }}
+    <span class="current">[{{ .PageNumber }}]</span>
+    {{ else }}
+    <a href="{{ .URL }}">[{{ .PageNumber }}]</a>
+    {{ end }}
+    {{ end }}
+</ul>
+
+{{ range $index, $post := $paginator.Pages }}
+<article class="microblog-entry">
+    <h2>#{{ sub (sub $total (mul (sub $paginator.PageNumber 1) $paginator.PagerSize)) $index }}</h2>
+
+    <time datetime='{{ $post.Date | time.Format "2006-01-02" }}'>
+        {{ $post.Date | time.Format "01/02/2006" }}
+    </time>
+
+    {{ $post.Content }}
+
+    {{ with $post.Params.image }}
+    <div>
+        <img src="{{ . | relURL }}" alt="{{ $post.Params.alt }}" class="artwork">
+    </div>
+    {{ end }}
+</article>
+{{ end }}
+
+<ul class="pagination">
+    {{ range $paginator.Pagers }}
+    {{ if eq .PageNumber $paginator.PageNumber }}
+    <span class="current">[{{ .PageNumber }}]</span>
+    {{ else }}
+    <a href="{{ .URL }}">[{{ .PageNumber }}]</a>
+    {{ end }}
+    {{ end }}
+</ul>
+
+{{ end }}

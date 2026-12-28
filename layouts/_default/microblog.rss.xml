@@ -1,0 +1,41 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Sqvrltastic's Microblog</title>
+<description>The microblog exists because I wanted a place to microdose random internet strangers with my ideology, without having to put in the effort into writing a full-blown essay fit for the /writing/ section.</description>
+<link>{{ .Site.BaseURL }}microblog.rss.xml</link>
+<atom:link
+    href="{{ .Site.BaseURL }}microblog.rss.xml"
+    rel="self"
+    type="application/rss+xml"
+/>
+<ttl>1440</ttl>
+<webMaster>{{ .Site.Params.email }}</webMaster>
+<lastBuildDate>{{ (index (sort .Site.RegularPages "Date" "desc") 0).Date.Format "Mon, 02 Jan 2006 15:04:05 MST" }}</lastBuildDate>
+<language>en-us</language>
+
+{{- $allPosts := slice -}}
+{{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "microblog") -}}
+{{- $sortedPosts := sort $allPosts "Date" "desc" | first 15 -}}
+{{- range $sortedPosts }}
+
+<item>
+<title>Untitled [microblog]</title>
+<description>
+{{ .Content | plainify | htmlUnescape }}
+{{ if .Params.image }}
+<img src="{{ .Site.BaseURL }}{{ .Params.image }}"/>
+{{ end }}
+</description>
+{{ if .Params.image }}
+<enclosure 
+    url="{{ .Site.BaseURL }}{{ .Params.image }}" 
+    type="image/{{ .Params.MIME }}" 
+    length="{{ .Params.length }}"
+/>
+{{ end }}
+<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 MST" }}</pubDate>
+</item>
+{{ end }}
+</channel>
+</rss>

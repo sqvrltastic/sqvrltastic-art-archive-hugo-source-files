@@ -18,7 +18,7 @@ theme = 'CleanGallery'
 
 [outputs]
   home = ["HTML", "RSS"]
-  section = ["HTML"]
+  section = ["HTML" , "RSS"]
 
 [outputFormats.RSS]
   mediaType = "application/rss+xml"

@@ -31,29 +31,26 @@
 <p>
     I mainly draw fanart of whatever media I'm currently into, but I do create original pieces from time to time as
     well. I made this site to serve as an alternative to the mainstream social media accounts,
-    to archive all of my artwork that I post online, among other things.
-</p>
-<p>
-    This website is part of the "Web Revival" movement, also known as "Small Web" or "Indie Web". If you want to know
-    more, you can
-    check <a href="/about-this-website">this page</a>.
-</p>
-<p>
-    The content on this site is <strong>SFW</strong>, but it is <em>not</em> intended for children. Some artworks are
+    to archive all of my art that I post online, among other things. The content on this site is <strong>SFW</strong>,
+    but it is <em>not</em> intended for children. Some artworks are
     slightly suggestive. Keep that in mind.
 </p>
 <p>
     If you want to reach me, your best bet is to shoot me an <strong>email</strong> at
     <strong>sqvrltastic(at)gmail.com</strong>; I check
-    my email inbox regularly.
+    my email inbox regularly. You can also leave a message in my <a href="/guestbook/">guestbook</a>! My social media
+    accounts are listed in the right sidebar, but please keep in mind that I am less active there.
 </p>
-<p>You can also sign my <a href="/guestbook/">guestbook</a>!</p>
-<p>My social media accounts are listed in the right sidebar, but please keep in mind that I am less active there.</p>
-<p>Commission status: <strong>closed</strong>.</p>
-<p>This website does not use any tracking scripts, fingerprinting, analytics, cookies, or any such nonsense!</p>
-<h2>Updates</h2>
 <p>
-    You can <strong>subscribe</strong> to the website's <a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS
+    This website is part of the "Web Revival" movement, also known as "Small Web" or "Indie Web". If you want to know
+    more, you can
+    check <a href="/about-this-website">this page</a>. I don't use any tracking scripts, fingerprinting, analytics,
+    cookies, or anything like that here!</p>
+<p>Commission status: <strong class="red">closed</strong>.</p>
+<h2>Newsfeed</h2>
+<p>
+    You can also <strong>subscribe</strong> to the website's <a href="/rss.xml" target="_blank"
+        rel="noopener noreferrer">RSS
         feed</a> to receive news and
     updates when I
     post, <em>no email or signup necessary</em>. If you don't know what RSS is, I wrote an explanation <a
@@ -66,15 +63,19 @@
 {{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "in" (slice "fanart" "originals")) -}}
 {{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "writing") -}}
 {{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "log") -}}
-{{- $sortedPosts := sort $allPosts "Date" "desc" | first 20 -}}
+{{- $sortedPosts := sort $allPosts "Date" "desc" | first 15 -}}
 {{- range $sortedPosts }}
 <article>
     <!-- Title -->
     <h3>
         {{- if or (eq .Section "fanart") (eq .Section "originals") -}}
         New artwork
+        {{- else if in .Params.categories "Guide" -}}
+        New guide
+        {{- else if in .Params.categories "Reviews" -}}
+        New review
         {{- else if eq .Section "writing" -}}
-        New written post
+        New journal post
         {{- else -}}
         Website update
         {{- end -}}
@@ -84,20 +85,21 @@
         if you switch places 02 and 01 it will switch date and month 
         in final output. It's esoteric like that -->
     <time datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "01/02/2006" }}</time>
-    <!-- If it's an artwork it adds a picture -->
+    <!-- If it's an artwork -->
     {{- if or (eq .Section "fanart") (eq .Section "originals") -}}
-    <a href="{{ .RelPermalink }}">
-        <img class="preview" src="{{ .Params.preview | relURL }}" alt="{{ .Title }}" loading="lazy">
-    </a>
-    <!-- and a link to full -->
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <a href="{{ .RelPermalink }}">
+        <img class="artwork" src="{{ .Params.compressed | relURL }}" alt="{{ .Title }}" loading="lazy">
+    </a>
+    {{ .Content }}
     <!-- if it's a writing -->
     {{- else if eq .Section "writing" -}}
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     <p class="description">{{ .Description }}</p>
+    {{- else if eq .Section "microblog" -}}
+    {{ .Content }}
     {{- else -}}
-    <!-- this is for when I use basic plain text update format -->
-    <p class="description">{{ .Content | plainify | htmlUnescape }}</p>
+    {{ .Content }}
     {{- end -}}
 </article>
 {{ end }}

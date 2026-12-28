@@ -19,7 +19,7 @@
 {{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "writing") -}}
 {{- $allPosts = $allPosts | append (where .Site.RegularPages "Section" "log") -}}
 
-{{- $sortedPosts := sort $allPosts "Date" "desc" | first 20 -}}
+{{- $sortedPosts := sort $allPosts "Date" "desc" | first 15 -}}
 
 {{- range $sortedPosts }}
 <item>
