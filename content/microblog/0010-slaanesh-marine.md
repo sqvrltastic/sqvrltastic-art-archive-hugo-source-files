@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27
+date: 2026-12-27T18:05:25
 image: "assets/images/other/the-mighty-smiter.jpg"
 alt: "emperor's children space marine holding a sword in a suggestive manner that's blacked out and censored because it looks like something else"
 length: "196843"
