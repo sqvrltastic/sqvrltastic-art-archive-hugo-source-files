@@ -22,12 +22,12 @@
 <item>
 <title>Untitled [microblog]</title>
 <description>
-<p>
-{{ .Content | plainify | htmlUnescape }}
 {{ if .Params.image }}
+<p>{{ .Content | plainify | htmlUnescape }}</p>
 <img src="{{ .Site.BaseURL }}{{ .Params.image }}"/>
+{{ else }}
+{{ .Content | plainify | htmlUnescape }}
 {{ end }}
-</p>
 </description>
 {{ if .Params.image }}
 <enclosure 
